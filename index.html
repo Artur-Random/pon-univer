@@ -923,6 +923,9 @@ body.sheet-open{overflow:hidden}
 @media(min-width:1200px){
   .home-hero{padding-left:clamp(28px,5vw,120px);padding-right:clamp(28px,5vw,120px);}
 }
+@media(min-width:768px){
+  .home-hero{min-height:0;justify-content:flex-start;padding-top:64px;padding-bottom:72px;}
+}
 /* ── Hero text ── */
 .home-hero-eyebrow{
   font-family:var(--font-head);font-size:12px;font-weight:700;
@@ -2844,7 +2847,7 @@ function renderCard(person, color, options = {}) {
   const contactsHtml = hasContacts ? `<div class="card-contacts">
     ${person.room ? `<div class="card-contact-item">${ICONS.location}<span>${person.room}</span></div>` : ''}
     ${person.phone ? `<div class="card-contact-item">${ICONS.phone}<a href="tel:${person.phone.replace(/\s+/g,'')}">${person.phone}</a></div>` : ''}
-    ${person.email ? `<div class="card-contact-item">${ICONS.mail}<a href="mailto:${person.email}">${person.email}</a></div>` : `<div class="card-contact-item"><span class="contact-stub">Почта уточняется</span></div>`}
+    ${person.email ? `<div class="card-contact-item">${ICONS.mail}<a href="mailto:${person.email}">${person.email.replace('@', '<wbr>@')}</a></div>` : `<div class="card-contact-item"><span class="contact-stub">Почта уточняется</span></div>`}
     ${person.vk ? `<div class="card-contact-item">${ICONS.link}<a href="${person.vk}" target="_blank">Перейти на страницу</a></div>` : ''}
   </div>` : '';
   const scheduleHtml = person.schedule ? `<div class="card-schedule">
@@ -3162,7 +3165,7 @@ function showInstituteDetail(idx) {
   const contactHtml = item.email ? `
     <div class="uni-detail-contact">
       ${ICONS.mail}
-      <div><span class="uni-detail-contact-label">Почта подразделения</span><a href="mailto:${item.email}">${item.email}</a></div>
+      <div><span class="uni-detail-contact-label">Почта подразделения</span><a href="mailto:${item.email}">${item.email.replace('@', '<wbr>@')}</a></div>
     </div>
   ` : '';
 
