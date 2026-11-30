@@ -878,57 +878,24 @@ body.sheet-open{overflow:hidden}
   background:var(--color-bg);
 }
 /* ── Brand strip ── */
+/* Без подложки, по левому краю текстовой колонки. Логотипы — квадратные файлы с прозрачными полями:
+   поля срезаются отрицательными margin, размер задаёт --h (высота файла), видимая часть ≈ 55% (ПУ) и 25% (ИПКР). */
 .home-brand-strip{
-  display:inline-flex;align-items:center;gap:14px;
+  display:flex;align-items:center;gap:clamp(14px,2vw,34px);
   width:fit-content;max-width:100%;
-  padding:10px 14px;border-radius:24px;
-  background:var(--color-surface);
-  border:1px solid var(--color-border);
-  margin-bottom:42px;position:relative;z-index:1;
-  align-self:center;
+  margin-bottom:clamp(26px,3.2vw,56px);
+  position:relative;z-index:1;align-self:flex-start;
 }
-.home-brand-logo{
-  display:block;object-fit:contain;flex-shrink:0;
-}
-.home-brand-logo--pu{
-  height:34px;width:auto;
-}
-.home-brand-logo--ipkr{
-  height:38px;width:auto;max-width:150px;
-}
-.home-brand-separator{
-  color:var(--color-text-secondary);font-size:16px;font-weight:600;flex-shrink:0;
-}
-@media(max-width:767px){
-  .home-brand-strip{
-    width:fit-content;max-width:100%;box-sizing:border-box;overflow:hidden;
-    padding:12px 18px;gap:14px;border-radius:24px;margin-bottom:34px;
-  }
-  .home-brand-logo--pu{height:40px;}
-  .home-brand-logo--ipkr{height:44px;max-width:180px;}
-  .home-brand-separator{font-size:18px;}
-}
-@media(max-width:360px){
-  .home-brand-strip{padding:10px 14px;gap:12px;}
-  .home-brand-logo--pu{height:34px;}
-  .home-brand-logo--ipkr{height:38px;max-width:155px;}
-  .home-brand-separator{font-size:16px;}
-}
+.home-brand-logo{display:block;object-fit:contain;flex-shrink:0;height:var(--h);width:auto;max-width:none;}
+.home-brand-logo--pu{--h:clamp(96px,28vw,132px);margin:calc(var(--h)*-.21) calc(var(--h)*-.185) calc(var(--h)*-.247) calc(var(--h)*-.179);}
+.home-brand-logo--ipkr{--h:clamp(176px,52vw,232px);margin:calc(var(--h)*-.375) calc(var(--h)*-.1);}
+.home-brand-separator{color:var(--color-text-secondary);font-size:clamp(18px,2vw,40px);font-weight:600;flex-shrink:0;}
 @media(min-width:768px){
-  .home-brand-strip{padding:13px 20px;gap:16px;}
-  .home-brand-logo--pu{height:54px;}
-  .home-brand-logo--ipkr{height:62px;max-width:265px;}
-  .home-brand-separator{font-size:24px;}
+  .home-brand-logo--pu{--h:clamp(112px,7.2vw,160px);}
+  .home-brand-logo--ipkr{--h:clamp(204px,13.4vw,300px);}
 }
 @media(min-width:1200px){
   .home-hero{padding-left:clamp(28px,5vw,120px);padding-right:clamp(28px,5vw,120px);}
-}
-/* Логотипы — квадратные файлы с прозрачными полями: поля срезаются отрицательными margin, размер задаёт видимая часть */
-@media(min-width:768px){
-  .home-brand-strip{padding:clamp(16px,1.3vw,28px) clamp(24px,2vw,44px);gap:clamp(18px,1.6vw,34px);border-radius:28px;margin-bottom:clamp(40px,3.4vw,68px);}
-  .home-brand-logo--pu{--h:clamp(84px,6vw,140px);height:var(--h);width:auto;margin:calc(var(--h)*-.21) calc(var(--h)*-.185) calc(var(--h)*-.247) calc(var(--h)*-.179);}
-  .home-brand-logo--ipkr{--h:clamp(150px,10vw,240px);height:var(--h);width:auto;max-width:none;margin:calc(var(--h)*-.375) calc(var(--h)*-.1);}
-  .home-brand-separator{font-size:clamp(24px,2.1vw,44px);}
 }
 @media(min-width:768px){
   .home-hero{min-height:0;justify-content:flex-start;padding-top:64px;padding-bottom:72px;}
