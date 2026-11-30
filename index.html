@@ -878,7 +878,7 @@ body.sheet-open{overflow:hidden}
   background:var(--color-bg);
 }
 /* ── Brand strip ── */
-/* Без подложки, по левому краю текстовой колонки. Логотипы — квадратные файлы с прозрачными полями:
+/* Без подложки, по левому краю текстовой колонки. Логотип ПУ — квадратный файл с прозрачными полями (ИПКР обрезан по содержимому):
    поля срезаются отрицательными margin, размер задаёт --h (высота файла), видимая часть ≈ 55% (ПУ) и 25% (ИПКР). */
 .home-brand-strip{
   display:flex;align-items:center;gap:clamp(14px,2vw,34px);
@@ -888,11 +888,11 @@ body.sheet-open{overflow:hidden}
 }
 .home-brand-logo{display:block;object-fit:contain;flex-shrink:0;height:var(--h);width:auto;max-width:none;}
 .home-brand-logo--pu{--h:clamp(84px,24.5vw,116px);margin:calc(var(--h)*-.21) calc(var(--h)*-.185) calc(var(--h)*-.247) calc(var(--h)*-.179);}
-.home-brand-logo--ipkr{--h:clamp(154px,45.5vw,204px);margin:calc(var(--h)*-.375) calc(var(--h)*-.1);}
+.home-brand-logo--ipkr{height:clamp(38px,11.4vw,51px);}
 .home-brand-separator{color:var(--color-text-secondary);font-size:clamp(18px,2vw,40px);font-weight:600;flex-shrink:0;}
 @media(min-width:768px){
   .home-brand-logo--pu{--h:clamp(100px,6vw,136px);}
-  .home-brand-logo--ipkr{--h:clamp(170px,10.5vw,200px);}
+  .home-brand-logo--ipkr{height:clamp(42px,2.65vw,52px);}
 }
 @media(min-width:1200px){
   .home-hero{padding-left:clamp(28px,5vw,120px);padding-right:clamp(28px,5vw,120px);}
@@ -1564,7 +1564,7 @@ html[data-a11y-scheme]:not([data-a11y-scheme="default"]) .a11y-btn[aria-pressed=
       <div class="home-brand-strip">
         <img id="home-pu-logo" class="home-brand-logo home-brand-logo--pu" src="images/pu.webp" alt="Логотип Понятного Университета" width="162" height="162" loading="lazy">
         <span class="home-brand-separator">×</span>
-        <img id="home-ipkr-logo" class="home-brand-logo home-brand-logo--ipkr" src="images/logo-ipkr-for-light.webp" alt="Логотип ССиА ИПКР МГПУ" width="186" height="186" loading="lazy">
+        <img id="home-ipkr-logo" class="home-brand-logo home-brand-logo--ipkr" src="images/logo-ipkr-for-light.webp" alt="Логотип ССиА ИПКР МГПУ" width="988" height="300" loading="lazy">
       </div>
       <div class="home-hero-eyebrow">Студенческий навигатор · МГПУ</div>
       <h2 class="home-hero-title">ПОНЯТНЫЙ<br>УНИВЕРСИТЕТ</h2>
