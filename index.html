@@ -923,6 +923,13 @@ body.sheet-open{overflow:hidden}
 @media(min-width:1200px){
   .home-hero{padding-left:clamp(28px,5vw,120px);padding-right:clamp(28px,5vw,120px);}
 }
+/* Логотипы — квадратные файлы с прозрачными полями: поля срезаются отрицательными margin, размер задаёт видимая часть */
+@media(min-width:768px){
+  .home-brand-strip{padding:clamp(16px,1.3vw,28px) clamp(24px,2vw,44px);gap:clamp(18px,1.6vw,34px);border-radius:28px;margin-bottom:clamp(40px,3.4vw,68px);}
+  .home-brand-logo--pu{--h:clamp(84px,6vw,140px);height:var(--h);width:auto;margin:calc(var(--h)*-.21) calc(var(--h)*-.185) calc(var(--h)*-.247) calc(var(--h)*-.179);}
+  .home-brand-logo--ipkr{--h:clamp(150px,10vw,240px);height:var(--h);width:auto;max-width:none;margin:calc(var(--h)*-.375) calc(var(--h)*-.1);}
+  .home-brand-separator{font-size:clamp(24px,2.1vw,44px);}
+}
 @media(min-width:768px){
   .home-hero{min-height:0;justify-content:flex-start;padding-top:64px;padding-bottom:72px;}
 }
